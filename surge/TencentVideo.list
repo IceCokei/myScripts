@@ -6,7 +6,6 @@
 DOMAIN,00713915daab0be43def5c338c02c80b.dlied1.cdntips.net
 DOMAIN,17caa75e77d31e1f5a7841e0b3374569.dlied1.cdntips.net
 DOMAIN,acc.login.qq.com
-DOMAIN,ad.reward.qq.com
 DOMAIN,apd-pcdnvodstat.teg.tencent-cloud.net
 DOMAIN,dldir1.qq.com
 DOMAIN,iacc.qq.com
@@ -15,6 +14,8 @@ DOMAIN,ios.video.mpush.qq.com
 DOMAIN,rdelivery.qq.com
 DOMAIN,ts.qq.com
 DOMAIN,v.streaming.qq.com
+DOMAIN,vd6.l.qq.com
+DOMAIN,vfiles.gtimg.cn
 DOMAIN,video-public-1258344701.shiply-cdn.qq.com
 DOMAIN,video-search-1258344701.shiply-cdn.qq.com
 DOMAIN,video-vip-1258344701.shiply-cdn.qq.com
@@ -22,11 +23,11 @@ DOMAIN,vip.image.video.qpic.cn
 DOMAIN,vm.gtimg.cn
 DOMAIN,vmat.gtimg.com
 DOMAIN,vmmp.qpic.cn
+DOMAIN,wfiles.gtimg.cn
 DOMAIN,yoo.gtimg.com
 
 DOMAIN-SUFFIX,film.qq.com
 DOMAIN-SUFFIX,iwan.qq.com
-DOMAIN-SUFFIX,pgdt.gtimg.cn
 DOMAIN-SUFFIX,puui.qpic.cn
 DOMAIN-SUFFIX,qqvideo.gtimg.com
 DOMAIN-SUFFIX,qqvideo.tc.qq.com
