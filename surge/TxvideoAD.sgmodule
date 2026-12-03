@@ -1,0 +1,54 @@
+#!name=腾讯视频 净化
+#!desc=去除开屏、贴片、暂停、信息流、横幅、浮层、激励广告；屏蔽遥测上报与设备信息采集；精简底栏与我的页面
+#!author=Coke
+#!update=2025-12-03
+
+[Rule]
+# 开屏 / 广告总闸
+DOMAIN,iacc.stgw.qq.com,REJECT
+DOMAIN,tacc.video.qq.com,REJECT
+
+# 广点通 / 广告归因
+DOMAIN-SUFFIX,gdt.qq.com,REJECT
+DOMAIN,ad.qq.com,REJECT
+DOMAIN,pgdt.gtimg.cn,REJECT
+DOMAIN-SUFFIX,e.qq.com,REJECT
+DOMAIN,api-adservices.apple.com,REJECT
+DOMAIN,ads.mocean.mobi,REJECT
+DOMAIN-SUFFIX,mocean.mobi,REJECT
+DOMAIN,dp3.qq.com,REJECT
+DOMAIN,log.oma.qq.com,REJECT
+
+# TIPS 广告上报
+DOMAIN,tips.video.qq.com,REJECT
+DOMAIN,test-tips.video.qq.com,REJECT
+DOMAIN,stat.tips.tencent.com,REJECT
+DOMAIN,test-stat.tips.tencent.com,REJECT
+DOMAIN,broker.tips.gz.tencent.com,REJECT
+
+# 遥测埋点
+DOMAIN,otheve.beacon.qq.com,REJECT
+DOMAIN,oth.eve.mdt.qq.com,REJECT
+DOMAIN,oth.str.mdt.qq.com,REJECT
+DOMAIN,h.trace.qq.com,REJECT
+DOMAIN,btrace.qq.com,REJECT
+DOMAIN,ftrace.qq.com,REJECT
+DOMAIN,mtrace.qq.com,REJECT
+DOMAIN,trace.inlong.qq.com,REJECT
+DOMAIN,galileotelemetry.tencent.com,REJECT
+DOMAIN,utp.qq.com,REJECT
+
+# 设备指纹
+DOMAIN,omgid.qq.com,REJECT
+DOMAIN,tdid.m.qq.com,REJECT
+DOMAIN,s.p.qq.com,REJECT
+
+[Script]
+# 请求：禁用广告接口 / 清洗设备参数 / 伪造遥测响应
+腾讯视频净化-请求 = type=http-request, pattern=^https?:\/\/(i\.video\.qq\.com|pbaccess\.video\.qq\.com|iacc\.qq\.com|iacc\.rec\.qq\.com|config\.ab\.qq\.com|rdelivery\.qq\.com|otheve\.beacon\.qq\.com|oth\.eve\.mdt\.qq\.com|oth\.str\.mdt\.qq\.com|h\.trace\.qq\.com|btrace\.qq\.com|ftrace\.qq\.com|mtrace\.qq\.com|trace\.inlong\.qq\.com|galileotelemetry\.tencent\.com|utp\.qq\.com|log\.oma\.qq\.com|dp3\.qq\.com|stat\.tips\.tencent\.com|broker\.tips\.gz\.tencent\.com|omgid\.qq\.com|tdid\.m\.qq\.com|s\.p\.qq\.com)\/, script-path=https://raw.githubusercontent.com/IceCokei/myScripts/main/surge/TxvideoAD.js, requires-body=true, max-size=-1, timeout=60
+
+# 响应：剥离广告单元 / 关闭广告开关 / 页面精简
+腾讯视频净化-响应 = type=http-response, pattern=^https?:\/\/(i\.video\.qq\.com|pbaccess\.video\.qq\.com|iacc\.qq\.com|iacc\.rec\.qq\.com|config\.ab\.qq\.com|rdelivery\.qq\.com|tips\.video\.qq\.com|test-tips\.video\.qq\.com)\/, script-path=https://raw.githubusercontent.com/IceCokei/myScripts/main/surge/TxvideoAD.js, requires-body=true, max-size=-1, timeout=60
+
+[MITM]
+hostname = %APPEND% i.video.qq.com, pbaccess.video.qq.com, iacc.qq.com, iacc.rec.qq.com, config.ab.qq.com, rdelivery.qq.com, tips.video.qq.com, test-tips.video.qq.com
