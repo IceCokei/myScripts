@@ -1,12 +1,12 @@
 (() => {
   const TAB_DROP_KEYS = ["smallvideo_entrance", "goods_entrance"];
-  const TAB_DROP_TITLES = ["短剧", "好物"];
+  const TAB_DROP_TITLES = ["短剧", "好物", "好物商城", "金币"];
   const TAB_CUT_WHITELIST = "0;2;4";
-  const AD_ANY = ["AdResponseInfo", "InnerAdPromotionEventList", "InnerAdCommonPromotionEventActivityList", "LoadingConfig", "PreloadResourceInfo", "AdFeedInfo"];
+  const AD_ANY = ["AdResponseInfo", "InnerAdPromotionEventList", "InnerAdCommonPromotionEventActivityList", "LoadingConfig", "PreloadResourceInfo", "AdFeedInfo", "AdFeedCard"];
   const DROP_MODULES = ["user_center_more_function"];
   const AD_MODULE_IDS = ["outerPaster"];
   const FEED_MODULE_TAGS = ["waterfall_feeds_module_mergeid"];
-  const MARKERS = ["AdFeedInfo", "AdResponseInfo", "InnerAd", "LoadingConfig", "PreloadResourceInfo", "GetTabListRsp", "_ad", "teenager_popup_ctrl"].concat(DROP_MODULES);
+  const MARKERS = ["AdFeedInfo", "AdFeedCard", "AdCardInfo", "AdWithRequestInfo", "AdRequestContextInfo", "ad_card_id", "AdResponseInfo", "InnerAd", "LoadingConfig", "PreloadResourceInfo", "GetTabListRsp", "_ad", "teenager_popup_ctrl"].concat(DROP_MODULES);
   const BLOCK_FUNCS = [
     "/trpc.business_splash.ad_ssp_splash.splashService/GetSplashPreload",
     "/trpc.business_splash.ad_ssp_splash.splashService/GetSplashRealtimePoll",
@@ -32,6 +32,8 @@
   // 暂停广告，body tag1.tag1 为包着广告单列表的 simple list
   const JCE_PAUSE_AD = 129196;
   const JCE_SPLASH = 129279;
+  // 只丢「我的页面」常驻入口；底栏 tab 交给 tabFix 重新编号（避免索引错位）
+  const TEXT_DROP = ["金币中心", "游戏福利", "GOODS商城", "领礼看原著"];
   const DROP = {};
 
   function utf8(s) {
@@ -395,6 +397,18 @@
     const nv = rebuild(b, v.vs, v.e, vf, edits);
     return lenField(x.f, concat([b.subarray(x.vs, v.s), lenField(2, nv), b.subarray(v.e, x.e)]));
   }
+  const TEXT_DROP_BYTES = TEXT_DROP.map(function (t) { return utf8(t); });
+  function hasText(b, kids) {
+    for (const k of kids) {
+      if (k.w !== 2 || k.f < 1 || k.f > 12) continue;
+      const n = k.e - k.vs;
+      if (n < 6 || n > 60) continue;
+      for (const nb of TEXT_DROP_BYTES) {
+        if (nb.length === n && find(b, nb, k.vs, k.e) === k.vs) return true;
+      }
+    }
+    return false;
+  }
   function clean(b, s, e, depth) {
     if (depth > 48 || !has(null, s, e)) return null;
     const fs = parse(b, s, e);
@@ -405,6 +419,7 @@
       const kids = parse(b, x.vs, x.e);
       if (!kids || !kids.length) continue;
       if (isAdElement(b, x, kids)) { edits.set(x, DROP); continue; }
+      if (hasText(b, kids)) { edits.set(x, DROP); continue; }
       if (has("GetTabListRsp", x.vs, x.e)) {
         const t = tabFix(b, x);
         if (t) { edits.set(x, t); continue; }
