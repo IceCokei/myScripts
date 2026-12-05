@@ -1,11 +1,22 @@
 # NAME: TencentVideoAds
 # MAINTAINER: IceCokei
 # REPO: https://github.com/IceCokei/myScripts
-# UPDATED: 2026-12-01
+# UPDATED: 2026-12-05
 
 # 在 [Rule] 中使用 REJECT 策略，置于腾讯视频分流规则之前。
+DOMAIN,ad.qq.com
 DOMAIN,ad.reward.qq.com
+DOMAIN,ads.mocean.mobi
+DOMAIN,broker.tips.gz.tencent.com
+DOMAIN,c3.gdt.qq.com
 DOMAIN,mark.l.qq.com
 DOMAIN,rpt.gdt.qq.com
+DOMAIN,sdk.e.qq.com
+DOMAIN,sdkreport.e.qq.com
+DOMAIN,stat.tips.tencent.com
+DOMAIN,t.gdt.qq.com
+DOMAIN,tips.video.qq.com
+DOMAIN,ttc.gdt.qq.com
+DOMAIN,v3.gdt.qq.com
 DOMAIN,xs.gdt.qq.com
 DOMAIN-SUFFIX,pgdt.gtimg.cn
